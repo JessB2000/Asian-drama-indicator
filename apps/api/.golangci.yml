@@ -1,0 +1,38 @@
+version: "2"
+
+run:
+  timeout: 5m
+
+linters:
+  default: none
+  enable:
+    - errcheck
+    - govet
+    - staticcheck
+    - unused
+    - gosec
+    - bodyclose
+    - exhaustive
+    - gocritic
+    - gocyclo
+    - revive
+    - misspell
+    - whitespace
+    - funlen
+    - ireturn
+  settings:
+    gocyclo:
+      min-complexity: 15
+    funlen:
+      lines: 50
+      statements: 40
+    ireturn:
+      allow:
+        - error
+        - empty
+        - anon
+        - generic
+
+issues:
+  exclude-dirs:
+    - vendor
